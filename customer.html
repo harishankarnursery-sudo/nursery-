@@ -1,17 +1,17 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>आपका ऑर्डर | Harishankar Shah Nursery</title>
+<title>Your Order | Harishankar Shah Nursery</title>
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
 :root{--leaf:#2f5d3a;--leaf2:#4a7c59;--cream:#f6f1e4;--clay:#b5651d;--ink:#1f2a22;--line:#dcd5c0}
 *{box-sizing:border-box;margin:0}
 body{font-family:'Mukta',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
-.wrap{max-width:560px;margin:0 auto;padding:0 16px 90px}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 100px}
 header{background:var(--leaf);color:#fff;padding:28px 20px 56px;border-radius:0 0 28px 28px;margin:0 -16px}
 header small{opacity:.8;font-size:14px}
 header h1{font-family:'Fraunces',serif;font-size:27px;margin-top:4px;line-height:1.25}
@@ -29,73 +29,189 @@ h2{font-family:'Fraunces',serif;font-size:18px;margin-bottom:12px;color:var(--le
 table{width:100%;border-collapse:collapse;font-size:15px}
 td{padding:9px 0;border-bottom:1px dashed var(--line)}
 td:last-child{text-align:right;white-space:nowrap}
-tr.total td{border-bottom:0;font-weight:600;font-size:17px;padding-top:12px}
+tr.total td{font-weight:600;font-size:17px;padding-top:12px}
+tr.bal td{border-bottom:0;font-weight:600;font-size:17px;color:var(--clay)}
+tr.sub td{color:#55604f}
+.info p{font-size:15px;margin-bottom:6px}.info b{color:var(--leaf)}
+.care{border-bottom:1px dashed var(--line);padding:10px 0}.care:last-child{border-bottom:0}
+.care h3{font-size:16px;color:var(--leaf);margin-bottom:4px}
+.care p{font-size:14.5px;color:#3d4a40}
 .photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
 .photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--line)}
+.calls{display:grid;gap:8px}
+.calls a{display:flex;justify-content:space-between;text-decoration:none;color:var(--ink);background:#faf6ea;border-radius:10px;padding:11px 14px;font-size:15px}
+.calls a b{color:var(--leaf)}
+.btn{display:block;text-align:center;text-decoration:none;color:#fff;background:var(--leaf);border-radius:12px;padding:13px;font-weight:600;margin-top:10px}
+.btn.alt{background:var(--clay)}
 .wa{position:fixed;left:16px;right:16px;bottom:16px;max-width:528px;margin:0 auto;background:#1fa855;color:#fff;text-decoration:none;text-align:center;padding:14px;border-radius:14px;font-weight:600;font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
 #msg{text-align:center;padding:60px 20px;font-size:17px}
+footer{text-align:center;font-size:13px;color:#7a7a6a;margin-top:22px}
 .hide{display:none}
 </style>
 </head>
 <body>
 <div class="wrap">
-<header><small>हरिशंकर शाह नर्सरी, कांदिवली ईस्ट</small><h1 id="hello">आपका पेज खुल रहा है...</h1></header>
+<header><small>Harishankar Shah Nursery, Kandivali East</small><h1 id="hello">Opening your page...</h1></header>
 <div id="msg" class="hide"></div>
 <div id="page" class="hide">
-  <div class="card up"><h2>ऑर्डर कहाँ तक पहुँचा</h2>
+  <div class="card up"><h2>Where is your order</h2>
     <div class="steps" id="steps"></div>
     <div class="note" id="note"></div>
   </div>
-  <div class="card"><h2>आपके चुने पौधे और रेट</h2><table id="items"></table></div>
-  <div class="card hide" id="phCard"><h2>काम की तस्वीरें</h2><div class="photos" id="photos"></div></div>
+  <div class="card info hide" id="delCard"><h2>Delivery</h2><div id="delInfo"></div></div>
+  <div class="card"><h2>Your plants and rates</h2><table id="items"></table></div>
+  <div class="card hide" id="careCard"><h2>Care for your plants</h2><div id="care"></div></div>
+  <div class="card hide" id="phCard"><h2>Photos</h2><div class="photos" id="photos"></div></div>
+  <div class="card"><h2>Call us</h2>
+    <div class="calls">
+      <a href="tel:+917870973192"><span>Rahul Shah</span><b>7870973192</b></a>
+      <a href="tel:+917738813070"><span>Rajkishor Shah</span><b>7738813070</b></a>
+      <a href="tel:+919892952505"><span>Harishankar Shah</span><b>9892952505</b></a>
+    </div>
+  </div>
+  <div class="card hide" id="doneCard"><h2>Thank you</h2>
+    <p style="font-size:15px">We hope your plants are happy at home. A review helps other families find us.</p>
+    <a class="btn" href="https://www.google.com/search?q=Harishankar+Shah+Nursery+Kandivali+East+reviews" target="_blank" rel="noopener">Write a Google review</a>
+    <a class="btn alt" id="again" href="#" target="_blank" rel="noopener">Order these plants again</a>
+  </div>
+  <footer>Harishankar Shah Nursery<br>Ganesh Nagar, Akurli Road, Kandivali East, Mumbai 400101<br>Open daily 9 AM to 8 PM</footer>
 </div>
 </div>
-<a class="wa" id="wa" href="#" target="_blank" rel="noopener">हमें व्हाट्सएप करें</a>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">Message us on WhatsApp</a>
 
 <script type="module">
 import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
 import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// === यहाँ अपनी Firebase की चाबियाँ भरनी हैं (firebase-config.js से कॉपी) ===
 const firebaseConfig = {
   apiKey: "AIzaSyBPiO2f81Rvlwy3gsTkWLAr8py2M7K5JlQ",
   authDomain: "harishankar-nursery.firebaseapp.com",
   projectId: "harishankar-nursery"
 };
 const SHOP_WHATSAPP = "917870973192";
-// =========================================================================
 
-const STEPS=["ऑर्डर मिला","तैयार","रास्ते में","पहुँच गया"];
+const STEPS=["Order received","Ready","On the way","Delivered"];
 const $=id=>document.getElementById(id);
+const esc=s=>String(s==null?"":s).replace(/&/g,"&amp;").replace(/</g,"&lt;").replace(/"/g,"&quot;");
+const inr=n=>"Rs "+(n||0).toLocaleString("en-IN");
 const slug=(new URLSearchParams(location.search).get("c"))||location.pathname.replace(/^\/+|\/+$/g,"").split("/").pop();
+
+/* CARE-START : [words to match, title, light, water, tip]. More specific names come first. */
+const IND="Indirect light",SUN="Full sun",REG="Water regularly. Keep the soil well drained.",SL="Water when the soil is slightly dry.";
+const CARE=[
+["lucky bamboo","Lucky Bamboo",IND,"Change the water regularly.","Avoid direct sun."],
+["bamboo","Bamboo",IND,SL,"Avoid direct sun."],
+["broken heart","Broken Heart Monstera",IND,SL,"Bright, indirect light suits it."],
+["monstera","Monstera",IND,SL,"Bright, indirect light suits it."],
+["bird of paradise","Bird of Paradise","Bright light (outdoor: full sun)",SL,"Needs well drained soil."],
+["bonsai","Bonsai Ficus","Bright light","Water when the top soil is dry.","Make sure the pot drains well."],
+["fiddle","Fiddle Leaf Fig",IND,SL,"Do not move it too often."],
+["rubber","Rubber Plant",IND,"Water when the soil is dry.","Wipe the leaves with a damp cloth now and then."],
+["china doll|radermachera","China Doll",IND,SL,"Keep it in a steady, bright spot."],
+["umbrella","Umbrella Tree",IND,SL,"Good light keeps the leaves colourful."],
+["snake|sansevieria","Snake Plant",IND,"Very little water. Only when the soil is dry.","Do not overwater."],
+["pothos","Pothos","Bright, indirect light","Water when the soil feels dry.","Avoid overwatering."],
+["money","Money Plant","Bright, indirect light","Water when the soil feels dry.","Avoid overwatering."],
+["aglaonema","Aglaonema","Bright, indirect light",SL,"Avoid overwatering."],
+["jade|crassula","Jade Plant","Bright light","Water when the soil is dry.","Do not let water stand in the pot."],
+["laxmi kamal","Laxmi Kamal","Bright sunlight","Water only when the soil is dry.","Sunlight keeps its colour good."],
+["succulent","Succulent","Bright light","Water only when the soil is completely dry.","Do not overwater."],
+["palm","Palm","Bright, indirect light",SL,"Brown tips can mean dry air or too much sun."],
+["anthurium","Anthurium",IND,SL,"Bright, indirect light helps it flower."],
+["peace lily","Peace Lily",IND,SL,"Bright, indirect light helps it flower."],
+["calla","Calla Lily",IND,SL,"Good for indoor or outdoor spaces."],
+["poinsettia","Poinsettia",IND,SL,"Keep in bright, indirect light."],
+["kalanchoe","Kalanchoe",IND,"Keep lightly moist.","Avoid direct sun."],
+["song of india","Song of India",IND,SL,"Good light keeps the leaves colourful."],
+["nimbu croton","Nimbu Croton","Bright sun",REG,"Sun brings out the colours."],
+["croton","Croton","Bright light",SL,"Light brings out the colours."],
+["balsam","Balsam","Bright light","Water regularly.","Do not let it dry out fully."],
+["zz","ZZ Plant",IND,"Water when the soil is dry.","Low maintenance."],
+["dieffenbachia","Dieffenbachia",IND,SL,"Keep in bright, indirect light."],
+["syngonium","Syngonium",IND,SL,"Keep in bright, indirect light."],
+["spider","Spider Plant",IND,SL,"Easy to maintain."],
+["fern","Fern",IND,"Keep the soil lightly moist.","Avoid direct sun."],
+["calathea","Calathea",IND,"Keep the soil lightly moist.","Avoid direct sun."],
+["rosemary","Rosemary",SUN,"Water when the soil is dry.","Do not overwater."],
+["gulab|rose","Rose (Gulab)",SUN,REG,"Sun and good drainage give the best blooms."],
+["sadabahar","Sadabahar",SUN,REG,"Flowers all year round."],
+["tagar","Mini Tagar",SUN,REG,"Sun gives continuous colour."],
+["pentas","Pentas",SUN,REG,"Its flowers attract butterflies."],
+["marigold|genda","Marigold",SUN,SL,"Sun gives more flowers."],
+["ixora","Ixora",SUN,"Water regularly.","Needs good drainage."],
+["shewanti|shevanti","Shewanti",SUN,REG,"Needs good drainage."],
+["bougainvil|boganvil|boganvail|bogainvil","Bougainvillea",SUN,"Water when the soil is dry.","Sun and good drainage give the best flowers."],
+["mogra","Mogra",SUN,REG,"A climber, so give it support."],
+["madhumalti","Madhumalti",SUN,REG,"Needs support to climb."],
+["aparajita","Aparajita",SUN,REG,"Needs support to climb."],
+["champa","Champa",SUN,REG,"Needs good drainage."],
+["madhukamini","Madhukamini",SUN,REG,"Needs good drainage."],
+["desi pan|paan","Desi Pan",IND,"Keep the soil slightly moist.","Keep away from harsh sun."],
+["tulsi","Tulsi",SUN,REG,"Needs good sunlight."],
+["touch-me-not|touch me not","Touch-Me-Not",SUN,"Keep the soil slightly moist.","Leaves fold when touched."],
+["christmas","Christmas Tree","Bright light","Water regularly.","Make sure the pot drains well."],
+["karipata|kari patta|kadi patta|kadipatta|curry","Curry Leaf (Karipata)","Full sun to bright light","Water 2 to 3 times a week.","Pluck leaves regularly so it grows bushy."]
+];
+const NOT_PLANT=/compost|khali|\bnpk\b|cocopeat|coco peat|fungicide|\bdap\b|jeevan|bug remover/i;
+function careFor(name){
+  const n=String(name).toLowerCase();
+  if(NOT_PLANT.test(n))return null;
+  const c=CARE.find(e=>e[0].split("|").some(w=>n.includes(w)));
+  if(c)return {title:c[1],light:c[2],water:c[3],tip:c[4]};
+  return {title:name,light:"Ask us what light it needs",water:"Water when the top soil feels dry.",tip:"Ask us on WhatsApp for care of this plant."};
+}
+/* CARE-END */
 
 function show(t){$("hello").textContent="";$("msg").textContent=t;$("msg").classList.remove("hide")}
 function wa(text){$("wa").href="https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(text)}
-wa("नमस्ते, मुझे नर्सरी से बात करनी है।");
+wa("Hello, I would like to talk to the nursery.");
 
 try{
-  if(firebaseConfig.apiKey==="YOUR_API_KEY"){show("Firebase की चाबियाँ अभी भरी नहीं हैं।");throw 0}
   const app=initializeApp(firebaseConfig);
   const db=getFirestore(app);
   const snap=await getDoc(doc(db,"customers",slug));
-  if(!snap.exists()){show("यह लिंक सही नहीं है। कृपया नर्सरी से नया लिंक माँगें।")}
+  if(!snap.exists()){show("This link is not correct. Please ask the nursery for a new link.")}
   else{
     const c=snap.data();
-    $("hello").textContent="नमस्ते, "+c.name;
+    $("hello").textContent="Hello, "+c.name;
     const cur=Math.max(0,Math.min(3,c.status||0));
     $("steps").innerHTML=STEPS.map((s,i)=>'<div class="step '+(i<cur?'done':i==cur?'now':'')+'"><div class="dot"></div>'+s+'</div>').join("");
     $("note").textContent=c.note||"";
     if(!c.note)$("note").classList.add("hide");
-    let total=0;
-    $("items").innerHTML=(c.items||[]).map(x=>{const amt=(x.qty||0)*(x.rate||0);total+=amt;
-      return '<tr><td>'+x.name+' × '+x.qty+'</td><td>₹'+amt.toLocaleString("en-IN")+'</td></tr>'}).join("")
-      +'<tr class="total"><td>कुल</td><td>₹'+total.toLocaleString("en-IN")+'</td></tr>';
+
+    if(c.address||c.deliveryDate){
+      let h="";
+      if(c.deliveryDate){const d=new Date(c.deliveryDate+"T00:00:00");h+='<p><b>Date:</b> '+d.toLocaleDateString("en-IN",{weekday:"long",day:"numeric",month:"long"})+'</p>'}
+      if(c.address)h+='<p><b>Address:</b> '+esc(c.address)+'</p>';
+      $("delInfo").innerHTML=h;$("delCard").classList.remove("hide");
+    }
+
+    let sub=0;
+    let t=(c.items||[]).map(x=>{const amt=(x.qty||0)*(x.rate||0);sub+=amt;
+      return '<tr><td>'+esc(x.name)+' x '+esc(x.qty)+'</td><td>'+inr(amt)+'</td></tr>'}).join("");
+    const dc=c.deliveryCharge||0,paid=c.paid||0,total=sub+dc,bal=total-paid;
+    if(dc)t+='<tr class="sub"><td>Delivery</td><td>'+inr(dc)+'</td></tr>';
+    t+='<tr class="total"><td>Total</td><td>'+inr(total)+'</td></tr>';
+    if(paid)t+='<tr class="sub"><td>Paid</td><td>'+inr(paid)+'</td></tr>';
+    if(total>0)t+='<tr class="bal"><td>'+(bal<=0?"Fully paid":"Balance to pay")+'</td><td>'+(bal<=0?"":inr(bal))+'</td></tr>';
+    $("items").innerHTML=t;
+
+    const seen=new Set();let ch="";
+    (c.items||[]).forEach(x=>{const i=careFor(x.name);if(!i||seen.has(i.title))return;seen.add(i.title);
+      ch+='<div class="care"><h3>'+esc(i.title)+'</h3><p><b>Light:</b> '+esc(i.light)+'</p><p><b>Water:</b> '+esc(i.water)+'</p><p><b>Tip:</b> '+esc(i.tip)+'</p></div>'});
+    if(ch){$("care").innerHTML=ch;$("careCard").classList.remove("hide")}
+
     if(c.photos&&c.photos.length){$("phCard").classList.remove("hide");
-      $("photos").innerHTML=c.photos.map(u=>'<img loading="lazy" src="'+u+'" alt="">').join("")}
+      $("photos").innerHTML=c.photos.map(u=>'<img loading="lazy" src="'+esc(u)+'" alt="">').join("")}
+
+    if(cur===3){$("doneCard").classList.remove("hide");
+      const list=(c.items||[]).map(x=>x.name+" x "+x.qty).join(", ");
+      $("again").href="https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent("Hello, I am "+c.name+". I would like to order again: "+list)}
+
     $("page").classList.remove("hide");
-    wa("नमस्ते, मैं "+c.name+" बोल रहा हूँ। मेरे ऑर्डर के बारे में पूछना था।");
+    wa("Hello, I am "+c.name+". I have a question about my order.");
   }
-}catch(e){ if(e!==0) show("पेज खुलने में दिक्कत हुई। थोड़ी देर बाद फिर कोशिश करें।") }
+}catch(e){show("The page could not open. Please try again in a little while.")}
 </script>
 </body>
 </html>

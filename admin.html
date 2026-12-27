@@ -1,13 +1,13 @@
 <!DOCTYPE html>
-<html lang="hi">
+<html lang="en">
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
 <meta name="robots" content="noindex,nofollow">
-<title>मालिक का पैनल | Harishankar Nursery</title>
+<title>Owner Panel | Harishankar Nursery</title>
 <link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
 <style>
-:root{--leaf:#2f5d3a;--leaf2:#4a7c59;--cream:#f6f1e4;--clay:#b5651d;--ink:#1f2a22;--line:#dcd5c0}
+:root{--leaf:#2f5d3a;--cream:#f6f1e4;--clay:#b5651d;--ink:#1f2a22;--line:#dcd5c0}
 *{box-sizing:border-box;margin:0}
 body{font-family:'Mukta',sans-serif;background:var(--cream);color:var(--ink);line-height:1.5}
 .wrap{max-width:620px;margin:0 auto;padding:16px}
@@ -18,45 +18,60 @@ label{display:block;font-size:14px;margin:10px 0 4px;color:#55604f}
 input,select,textarea{width:100%;padding:11px;border:1px solid var(--line);border-radius:10px;font:inherit;background:#fff}
 button{background:var(--leaf);color:#fff;border:0;border-radius:10px;padding:12px 16px;font:inherit;font-weight:600;cursor:pointer}
 button.alt{background:var(--clay)} button.small{padding:7px 11px;font-size:14px}
-.row{display:flex;gap:8px}.row>*{flex:1}
-.item{display:flex;gap:6px;margin-bottom:6px}.item input:first-child{flex:3}.item input{flex:1}
+.row{display:flex;gap:8px}.row>*{flex:1;min-width:0}
+.item{display:flex;gap:6px;margin-bottom:6px}.item input{flex:1;min-width:0}.item input:first-child{flex:3}
 .hide{display:none}
 .list-row{display:flex;justify-content:space-between;align-items:center;padding:10px 0;border-bottom:1px dashed var(--line);gap:8px}
 .list-row b{display:block}.list-row span{font-size:13px;color:#7a7a6a}
 #out{background:#faf6ea;border-radius:10px;padding:12px;margin-top:12px;word-break:break-all;font-size:14px}
 .err{color:#b3261e;margin-top:8px;font-size:14px}
+.sum{margin-top:12px;background:#faf6ea;border-radius:10px;padding:10px 12px;font-size:15px}
+.sum b{color:var(--leaf)}
 </style>
 </head>
 <body>
 <div class="wrap">
-<h1>मालिक का पैनल</h1>
+<h1>Owner Panel</h1>
 
 <div class="card" id="loginBox">
-  <h2>लॉगिन</h2>
-  <label>ईमेल</label><input id="em" type="email" autocomplete="username">
-  <label>पासवर्ड</label><input id="pw" type="password" autocomplete="current-password">
-  <div style="margin-top:12px"><button id="loginBtn">लॉगिन करें</button></div>
+  <h2>Login</h2>
+  <label>Email</label><input id="em" type="email" autocomplete="username">
+  <label>Password</label><input id="pw" type="password" autocomplete="current-password">
+  <div style="margin-top:12px"><button id="loginBtn">Login</button></div>
   <div class="err" id="loginErr"></div>
 </div>
 
 <div id="panel" class="hide">
   <div class="card">
-    <h2 id="formTitle">नया ग्राहक</h2>
-    <label>ग्राहक का नाम</label><input id="name" placeholder="जैसे Ramesh Sharma">
-    <label>ऑर्डर कहाँ तक पहुँचा</label>
-    <select id="status"><option value="0">ऑर्डर मिला</option><option value="1">तैयार</option><option value="2">रास्ते में</option><option value="3">पहुँच गया</option></select>
-    <label>ग्राहक के लिए छोटा संदेश (चाहें तो)</label><input id="note" placeholder="जैसे कल शाम तक पहुँच जाएगा">
-    <label>पौधे, मात्रा और रेट</label>
+    <h2 id="formTitle">New customer</h2>
+    <label>Customer name</label><input id="name" placeholder="e.g. Ramesh Sharma">
+    <div class="row">
+      <div><label>Mobile number</label><input id="phone" type="tel" placeholder="10 digits"></div>
+      <div><label>Delivery date</label><input id="ddate" type="date"></div>
+    </div>
+    <label>Delivery address</label><input id="addr" placeholder="Flat, building, area, Mumbai">
+    <label>Order status</label>
+    <select id="status"><option value="0">Order received</option><option value="1">Ready</option><option value="2">On the way</option><option value="3">Delivered</option></select>
+    <label>Short message for customer (optional)</label><input id="note" placeholder="e.g. Will reach by tomorrow evening">
+    <label>Plants, quantity and rate</label>
     <div id="items"></div>
-    <button class="small alt" id="addItem" type="button">+ पौधा जोड़ें</button>
-    <label>तस्वीरें (हर लाइन में एक लिंक, चाहें तो)</label><textarea id="photos" rows="3"></textarea>
-    <div style="margin-top:14px" class="row"><button id="save">लिंक बनाएँ / सेव करें</button><button class="alt" id="reset" type="button">खाली करें</button></div>
+    <button class="small alt" id="addItem" type="button">+ Add plant</button>
+    <div class="row">
+      <div><label>Delivery charge (Rs)</label><input id="dcharge" type="number" placeholder="0"></div>
+      <div><label>Paid so far (Rs)</label><input id="paid" type="number" placeholder="0"></div>
+    </div>
+    <div class="sum" id="sum"></div>
+    <label>Photos (one link per line, optional)</label><textarea id="photos" rows="3"></textarea>
+    <div style="margin-top:14px" class="row"><button id="save">Make link / Save</button><button class="alt" id="reset" type="button">Clear</button></div>
     <div id="out" class="hide"></div>
     <div class="err" id="err"></div>
   </div>
 
-  <div class="card"><h2>सारे ग्राहक</h2><div id="list"></div></div>
-  <button class="alt small" id="logout">लॉगआउट</button>
+  <div class="card"><h2>All customers</h2>
+    <input id="search" placeholder="Search by name or mobile" style="margin-bottom:8px">
+    <div id="list"></div>
+  </div>
+  <button class="alt small" id="logout">Logout</button>
 </div>
 </div>
 
@@ -65,57 +80,67 @@ import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase
 import {getAuth,signInWithEmailAndPassword,onAuthStateChanged,signOut} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-auth.js";
 import {getFirestore,doc,setDoc,getDocs,collection,deleteDoc,serverTimestamp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
 
-// === यहाँ भी वही Firebase चाबियाँ भरनी हैं ===
 const firebaseConfig = {
   apiKey: "AIzaSyBPiO2f81Rvlwy3gsTkWLAr8py2M7K5JlQ",
   authDomain: "harishankar-nursery.firebaseapp.com",
   projectId: "harishankar-nursery"
 };
-const SITE = "https://harishankarnursery.online";   // ग्राहक पेज का पता
-const CUSTOMER_PAGE = "/customer.html";             // ग्राहक पेज की फ़ाइल
-// ============================================
+const SITE = "https://harishankarnursery.online";
+const CUSTOMER_PAGE = "/customer.html";
 
 const $=id=>document.getElementById(id);
-if(firebaseConfig.apiKey==="YOUR_API_KEY"){$("loginErr").textContent="Firebase की चाबियाँ अभी भरी नहीं हैं।"}
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
-let editing=null;
+const L=["Order received","Ready","On the way","Delivered"];
+let editing=null,all=[];
 
 function code(){const a="abcdefghjkmnpqrstuvwxyz23456789";let s="";for(let i=0;i<5;i++)s+=a[Math.floor(Math.random()*a.length)];return s}
-function slugify(n){return n.toLowerCase().trim().replace(/[^a-z0-9\u0900-\u097f]+/g,"-").replace(/^-+|-+$/g,"")||"customer"}
+function slugify(n){return n.toLowerCase().trim().replace(/[^a-z0-9]+/g,"-").replace(/^-+|-+$/g,"")||"customer"}
+function esc(s){return String(s==null?"":s).replace(/&/g,"&amp;").replace(/"/g,"&quot;").replace(/</g,"&lt;")}
+function money(n){return (n||0).toLocaleString("en-IN")}
 function addItem(n="",q="",r=""){const d=document.createElement("div");d.className="item";
-  d.innerHTML='<input placeholder="पौधे का नाम" value="'+n+'"><input type="number" placeholder="मात्रा" value="'+q+'"><input type="number" placeholder="रेट ₹" value="'+r+'">';$("items").appendChild(d)}
-function reset(){editing=null;$("formTitle").textContent="नया ग्राहक";$("name").value="";$("status").value="0";$("note").value="";$("photos").value="";$("items").innerHTML="";addItem();$("out").classList.add("hide");$("err").textContent=""}
+  d.innerHTML='<input placeholder="Plant name" value="'+esc(n)+'"><input type="number" placeholder="Qty" value="'+esc(q)+'"><input type="number" placeholder="Rate Rs" value="'+esc(r)+'">';
+  d.querySelectorAll("input").forEach(i=>i.oninput=sum);$("items").appendChild(d)}
+function getItems(){return [...document.querySelectorAll("#items .item")].map(r=>{const i=r.querySelectorAll("input");return{name:i[0].value.trim(),qty:+i[1].value||0,rate:+i[2].value||0}}).filter(x=>x.name)}
+function sum(){const sub=getItems().reduce((t,x)=>t+x.qty*x.rate,0),dc=+$("dcharge").value||0,pd=+$("paid").value||0;
+  $("sum").innerHTML='Plants Rs '+money(sub)+' + Delivery Rs '+money(dc)+' = <b>Total Rs '+money(sub+dc)+'</b><br>Paid Rs '+money(pd)+' | <b>Balance Rs '+money(sub+dc-pd)+'</b>'}
+$("dcharge").oninput=sum;$("paid").oninput=sum;
+function reset(){editing=null;$("formTitle").textContent="New customer";["name","phone","ddate","addr","note","photos","dcharge","paid"].forEach(k=>$(k).value="");$("status").value="0";$("items").innerHTML="";addItem();$("out").classList.add("hide");$("err").textContent="";sum()}
 $("addItem").onclick=()=>addItem();$("reset").onclick=reset;
 
-$("loginBtn").onclick=async()=>{ $("loginErr").textContent="";
-  try{await signInWithEmailAndPassword(auth,$("em").value,$("pw").value)}catch(e){$("loginErr").textContent="ईमेल या पासवर्ड गलत है।"}};
+$("loginBtn").onclick=async()=>{$("loginErr").textContent="";
+  try{await signInWithEmailAndPassword(auth,$("em").value,$("pw").value)}catch(e){$("loginErr").textContent="Wrong email or password."}};
 $("logout").onclick=()=>signOut(auth);
 onAuthStateChanged(auth,u=>{$("loginBox").classList.toggle("hide",!!u);$("panel").classList.toggle("hide",!u);if(u){reset();load()}});
 
-$("save").onclick=async()=>{ $("err").textContent="";
-  const name=$("name").value.trim(); if(!name){$("err").textContent="ग्राहक का नाम लिखें।";return}
-  const items=[...document.querySelectorAll("#items .item")].map(r=>{const i=r.querySelectorAll("input");return{name:i[0].value.trim(),qty:+i[1].value||0,rate:+i[2].value||0}}).filter(x=>x.name);
+$("save").onclick=async()=>{$("err").textContent="";
+  const name=$("name").value.trim();if(!name){$("err").textContent="Enter the customer name.";return}
   const photos=$("photos").value.split("\n").map(x=>x.trim()).filter(Boolean);
   const id=editing||(slugify(name)+"-"+code());
   try{
-    await setDoc(doc(db,"customers",id),{name,status:+$("status").value,note:$("note").value.trim(),items,photos,updated:serverTimestamp()});
+    await setDoc(doc(db,"customers",id),{name,phone:$("phone").value.trim(),address:$("addr").value.trim(),deliveryDate:$("ddate").value,status:+$("status").value,note:$("note").value.trim(),items:getItems(),deliveryCharge:+$("dcharge").value||0,paid:+$("paid").value||0,photos,updated:serverTimestamp()});
     const link=SITE+CUSTOMER_PAGE+"?c="+encodeURIComponent(id);
-    $("out").innerHTML='ग्राहक का लिंक:<br><b>'+link+'</b><br><br><button class="small" id="cp">कॉपी करें</button> <a href="https://wa.me/?text='+encodeURIComponent("नमस्ते "+name+", आपके ऑर्डर का लिंक: "+link)+'" target="_blank"><button class="small alt" type="button">व्हाट्सएप पर भेजें</button></a>';
+    const ph=$("phone").value.replace(/\D/g,"").slice(-10);
+    const wa="https://wa.me/"+(ph.length==10?"91"+ph:"")+"?text="+encodeURIComponent("Hello "+name+", here is the link to your order: "+link);
+    $("out").innerHTML='Customer link:<br><b>'+esc(link)+'</b><br><br><button class="small" id="cp">Copy</button> <a href="'+wa+'" target="_blank"><button class="small alt" type="button">Send on WhatsApp</button></a>';
     $("out").classList.remove("hide");
-    $("cp").onclick=()=>{navigator.clipboard.writeText(link);$("cp").textContent="कॉपी हो गया"};
+    $("cp").onclick=()=>{navigator.clipboard.writeText(link);$("cp").textContent="Copied"};
     editing=id;load();
-  }catch(e){$("err").textContent="सेव नहीं हुआ। लॉगिन और Firebase के नियम जाँचें।"}};
+  }catch(e){$("err").textContent="Not saved. Check login and Firebase rules."}};
 
-async function load(){
-  const s=await getDocs(collection(db,"customers"));const L=["ऑर्डर मिला","तैयार","रास्ते में","पहुँच गया"];
+function draw(){
+  const q=$("search").value.toLowerCase().trim();
   $("list").innerHTML="";
-  s.forEach(d=>{const c=d.data();const r=document.createElement("div");r.className="list-row";
-    r.innerHTML='<div><b>'+c.name+'</b><span>'+L[c.status||0]+'</span></div><div><button class="small" data-e>बदलें</button> <button class="small alt" data-d>हटाएँ</button></div>';
-    r.querySelector("[data-e]").onclick=()=>{editing=d.id;$("formTitle").textContent="बदलाव: "+c.name;$("name").value=c.name;$("status").value=c.status||0;$("note").value=c.note||"";
-      $("photos").value=(c.photos||[]).join("\n");$("items").innerHTML="";(c.items||[]).forEach(x=>addItem(x.name,x.qty,x.rate));if(!(c.items||[]).length)addItem();scrollTo(0,0)};
-    r.querySelector("[data-d]").onclick=async()=>{if(confirm(c.name+" को हटा दें?")){await deleteDoc(doc(db,"customers",d.id));load()}};
+  const rows=all.filter(d=>!q||(d.data.name||"").toLowerCase().includes(q)||(d.data.phone||"").includes(q));
+  rows.forEach(d=>{const c=d.data,r=document.createElement("div");r.className="list-row";
+    const bal=(c.items||[]).reduce((t,x)=>t+(x.qty||0)*(x.rate||0),0)+(c.deliveryCharge||0)-(c.paid||0);
+    r.innerHTML='<div><b>'+esc(c.name)+'</b><span>'+L[c.status||0]+' | Balance Rs '+money(bal)+'</span></div><div><button class="small" data-e>Edit</button> <button class="small alt" data-d>Delete</button></div>';
+    r.querySelector("[data-e]").onclick=()=>{editing=d.id;$("formTitle").textContent="Editing: "+c.name;$("name").value=c.name||"";$("phone").value=c.phone||"";$("addr").value=c.address||"";$("ddate").value=c.deliveryDate||"";$("status").value=c.status||0;$("note").value=c.note||"";$("dcharge").value=c.deliveryCharge||"";$("paid").value=c.paid||"";
+      $("photos").value=(c.photos||[]).join("\n");$("items").innerHTML="";(c.items||[]).forEach(x=>addItem(x.name,x.qty,x.rate));if(!(c.items||[]).length)addItem();$("out").classList.add("hide");sum();scrollTo(0,0)};
+    r.querySelector("[data-d]").onclick=async()=>{if(confirm("Delete "+c.name+"?")){await deleteDoc(doc(db,"customers",d.id));if(editing===d.id)reset();load()}};
     $("list").appendChild(r)});
-  if(!s.size)$("list").innerHTML='<span style="color:#7a7a6a">अभी कोई ग्राहक नहीं।</span>'}
+  if(!rows.length)$("list").innerHTML='<span style="color:#7a7a6a">No customers found.</span>'}
+$("search").oninput=draw;
+async function load(){const s=await getDocs(collection(db,"customers"));all=[];s.forEach(d=>all.push({id:d.id,data:d.data()}));draw()}
 </script>
 </body>
 </html>
