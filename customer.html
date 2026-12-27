@@ -1,0 +1,101 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="robots" content="noindex,nofollow">
+<title>आपका ऑर्डर | Harishankar Shah Nursery</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Fraunces:wght@600;700&family=Mukta:wght@400;600&display=swap" rel="stylesheet">
+<style>
+:root{--leaf:#2f5d3a;--leaf2:#4a7c59;--cream:#f6f1e4;--clay:#b5651d;--ink:#1f2a22;--line:#dcd5c0}
+*{box-sizing:border-box;margin:0}
+body{font-family:'Mukta',sans-serif;background:var(--cream);color:var(--ink);line-height:1.6}
+.wrap{max-width:560px;margin:0 auto;padding:0 16px 90px}
+header{background:var(--leaf);color:#fff;padding:28px 20px 56px;border-radius:0 0 28px 28px;margin:0 -16px}
+header small{opacity:.8;font-size:14px}
+header h1{font-family:'Fraunces',serif;font-size:27px;margin-top:4px;line-height:1.25}
+.card{background:#fff;border:1px solid var(--line);border-radius:16px;padding:18px;margin-top:16px}
+.card.up{margin-top:-34px}
+h2{font-family:'Fraunces',serif;font-size:18px;margin-bottom:12px;color:var(--leaf)}
+.steps{display:flex;justify-content:space-between;position:relative;margin:6px 0 4px}
+.steps:before{content:"";position:absolute;top:13px;left:8%;right:8%;height:3px;background:var(--line)}
+.step{position:relative;text-align:center;flex:1;font-size:13px;color:#7a7a6a}
+.dot{width:28px;height:28px;border-radius:50%;background:#fff;border:3px solid var(--line);margin:0 auto 6px;position:relative;z-index:1}
+.step.done .dot{background:var(--leaf2);border-color:var(--leaf2)}
+.step.now .dot{background:var(--clay);border-color:var(--clay);box-shadow:0 0 0 5px rgba(181,101,29,.18)}
+.step.done,.step.now{color:var(--ink);font-weight:600}
+.note{margin-top:14px;font-size:15px;background:#faf6ea;border-radius:10px;padding:10px 12px}
+table{width:100%;border-collapse:collapse;font-size:15px}
+td{padding:9px 0;border-bottom:1px dashed var(--line)}
+td:last-child{text-align:right;white-space:nowrap}
+tr.total td{border-bottom:0;font-weight:600;font-size:17px;padding-top:12px}
+.photos{display:grid;grid-template-columns:repeat(3,1fr);gap:8px}
+.photos img{width:100%;aspect-ratio:1;object-fit:cover;border-radius:10px;background:var(--line)}
+.wa{position:fixed;left:16px;right:16px;bottom:16px;max-width:528px;margin:0 auto;background:#1fa855;color:#fff;text-decoration:none;text-align:center;padding:14px;border-radius:14px;font-weight:600;font-size:17px;box-shadow:0 6px 18px rgba(0,0,0,.2)}
+#msg{text-align:center;padding:60px 20px;font-size:17px}
+.hide{display:none}
+</style>
+</head>
+<body>
+<div class="wrap">
+<header><small>हरिशंकर शाह नर्सरी, कांदिवली ईस्ट</small><h1 id="hello">आपका पेज खुल रहा है...</h1></header>
+<div id="msg" class="hide"></div>
+<div id="page" class="hide">
+  <div class="card up"><h2>ऑर्डर कहाँ तक पहुँचा</h2>
+    <div class="steps" id="steps"></div>
+    <div class="note" id="note"></div>
+  </div>
+  <div class="card"><h2>आपके चुने पौधे और रेट</h2><table id="items"></table></div>
+  <div class="card hide" id="phCard"><h2>काम की तस्वीरें</h2><div class="photos" id="photos"></div></div>
+</div>
+</div>
+<a class="wa" id="wa" href="#" target="_blank" rel="noopener">हमें व्हाट्सएप करें</a>
+
+<script type="module">
+import {initializeApp} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-app.js";
+import {getFirestore,doc,getDoc} from "https://www.gstatic.com/firebasejs/10.12.2/firebase-firestore.js";
+
+// === यहाँ अपनी Firebase की चाबियाँ भरनी हैं (firebase-config.js से कॉपी) ===
+const firebaseConfig = {
+  apiKey: "AIzaSyBPiO2f81Rvlwy3gsTkWLAr8py2M7K5JlQ",
+  authDomain: "harishankar-nursery.firebaseapp.com",
+  projectId: "harishankar-nursery"
+};
+const SHOP_WHATSAPP = "917870973192";
+// =========================================================================
+
+const STEPS=["ऑर्डर मिला","तैयार","रास्ते में","पहुँच गया"];
+const $=id=>document.getElementById(id);
+const slug=(new URLSearchParams(location.search).get("c"))||location.pathname.replace(/^\/+|\/+$/g,"").split("/").pop();
+
+function show(t){$("hello").textContent="";$("msg").textContent=t;$("msg").classList.remove("hide")}
+function wa(text){$("wa").href="https://wa.me/"+SHOP_WHATSAPP+"?text="+encodeURIComponent(text)}
+wa("नमस्ते, मुझे नर्सरी से बात करनी है।");
+
+try{
+  if(firebaseConfig.apiKey==="YOUR_API_KEY"){show("Firebase की चाबियाँ अभी भरी नहीं हैं।");throw 0}
+  const app=initializeApp(firebaseConfig);
+  const db=getFirestore(app);
+  const snap=await getDoc(doc(db,"customers",slug));
+  if(!snap.exists()){show("यह लिंक सही नहीं है। कृपया नर्सरी से नया लिंक माँगें।")}
+  else{
+    const c=snap.data();
+    $("hello").textContent="नमस्ते, "+c.name;
+    const cur=Math.max(0,Math.min(3,c.status||0));
+    $("steps").innerHTML=STEPS.map((s,i)=>'<div class="step '+(i<cur?'done':i==cur?'now':'')+'"><div class="dot"></div>'+s+'</div>').join("");
+    $("note").textContent=c.note||"";
+    if(!c.note)$("note").classList.add("hide");
+    let total=0;
+    $("items").innerHTML=(c.items||[]).map(x=>{const amt=(x.qty||0)*(x.rate||0);total+=amt;
+      return '<tr><td>'+x.name+' × '+x.qty+'</td><td>₹'+amt.toLocaleString("en-IN")+'</td></tr>'}).join("")
+      +'<tr class="total"><td>कुल</td><td>₹'+total.toLocaleString("en-IN")+'</td></tr>';
+    if(c.photos&&c.photos.length){$("phCard").classList.remove("hide");
+      $("photos").innerHTML=c.photos.map(u=>'<img loading="lazy" src="'+u+'" alt="">').join("")}
+    $("page").classList.remove("hide");
+    wa("नमस्ते, मैं "+c.name+" बोल रहा हूँ। मेरे ऑर्डर के बारे में पूछना था।");
+  }
+}catch(e){ if(e!==0) show("पेज खुलने में दिक्कत हुई। थोड़ी देर बाद फिर कोशिश करें।") }
+</script>
+</body>
+</html>
