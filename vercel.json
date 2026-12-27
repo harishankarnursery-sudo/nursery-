@@ -1,0 +1,8 @@
+{
+  "rewrites": [
+    {
+      "source": "/plant/:slug",
+      "destination": "/api/plant?slug=:slug"
+    }
+  ]
+}
