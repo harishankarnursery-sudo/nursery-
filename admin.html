@@ -87,6 +87,7 @@ const firebaseConfig = {
 };
 const SITE = "https://harishankarnursery.online";
 const CUSTOMER_PAGE = "/customer.html";
+const QUOTE_PAGE = "/quotation.html";
 
 const $=id=>document.getElementById(id);
 const app=initializeApp(firebaseConfig),auth=getAuth(app),db=getFirestore(app);
@@ -119,11 +120,15 @@ $("save").onclick=async()=>{$("err").textContent="";
   try{
     await setDoc(doc(db,"customers",id),{name,phone:$("phone").value.trim(),address:$("addr").value.trim(),deliveryDate:$("ddate").value,status:+$("status").value,note:$("note").value.trim(),items:getItems(),deliveryCharge:+$("dcharge").value||0,paid:+$("paid").value||0,photos,updated:serverTimestamp()});
     const link=SITE+CUSTOMER_PAGE+"?c="+encodeURIComponent(id);
+    const qlink=SITE+QUOTE_PAGE+"?c="+encodeURIComponent(id);
     const ph=$("phone").value.replace(/\D/g,"").slice(-10);
-    const wa="https://wa.me/"+(ph.length==10?"91"+ph:"")+"?text="+encodeURIComponent("Hello "+name+", here is the link to your order: "+link);
-    $("out").innerHTML='Customer link:<br><b>'+esc(link)+'</b><br><br><button class="small" id="cp">Copy</button> <a href="'+wa+'" target="_blank"><button class="small alt" type="button">Send on WhatsApp</button></a>';
+    const wbase="https://wa.me/"+(ph.length==10?"91"+ph:"")+"?text=";
+    const wa=wbase+encodeURIComponent("Hello "+name+", here is the link to your order: "+link);
+    const wq=wbase+encodeURIComponent("Hello "+name+", here is your quotation from Harishankar Shah Nursery: "+qlink);
+    $("out").innerHTML='<b>1. Bill / Order page</b><br>'+esc(link)+'<br><button class="small" id="cp">Copy</button> <a href="'+wa+'" target="_blank"><button class="small alt" type="button">Send on WhatsApp</button></a> <a href="'+link+'" target="_blank"><button class="small" type="button">Open</button></a><hr style="border:0;border-top:1px dashed #dcd5c0;margin:12px 0"><b>2. Quotation</b><br>'+esc(qlink)+'<br><button class="small" id="cq">Copy</button> <a href="'+wq+'" target="_blank"><button class="small alt" type="button">Send on WhatsApp</button></a> <a href="'+qlink+'" target="_blank"><button class="small" type="button">Open</button></a>';
     $("out").classList.remove("hide");
     $("cp").onclick=()=>{navigator.clipboard.writeText(link);$("cp").textContent="Copied"};
+    $("cq").onclick=()=>{navigator.clipboard.writeText(qlink);$("cq").textContent="Copied"};
     editing=id;load();
   }catch(e){$("err").textContent="Not saved. Check login and Firebase rules."}};
 
