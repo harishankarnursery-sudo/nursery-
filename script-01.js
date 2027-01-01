@@ -1,0 +1,1 @@
+(function(){var l=document.getElementById('lx-ld');function d(){l.classList.add('done');setTimeout(function(){l.remove()},900)}if(document.readyState!=='loading')setTimeout(d,250);else document.addEventListener('DOMContentLoaded',function(){setTimeout(d,250)});setTimeout(d,2000)})()
